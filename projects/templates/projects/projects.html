@@ -2,7 +2,7 @@
 
 {% block content %}
 
-
+<!-- 
 
     {% for x in projects %}
     <tr>
@@ -16,12 +16,12 @@
         <td><a href="{% url 'delete_projects' x.id %}">Delete</a></td>
         <td><a href="{% url 'singleproject' x.id %}">View</a></td>
 
-        <!-- <td>  <a href="/projects/{{ x.id }}">View</a>   </td> -->
+        <td>  <a href="/projects/{{ x.id }}">View</a>   </td> -->
 
-    </tr>
-    <br>
-    {% endfor %}
-</table>
+    <!-- </tr>
+    <br> -->
+    <!-- {% endfor %} -->
+<!-- </table> -->
 
 
 
@@ -57,10 +57,10 @@
                 <div class="column">
                     <div class="card project">
                         <a href="{% url 'singleproject'  x.id %}" class="project">
-                            <img class="project__thumbnail" src="singleproject1.featured_image.url" alt="project thumbnail" />
+                            <img class="project__thumbnail" src="{{x.featured_image.url}}" alt="project thumbnail" />
                             <div class="card__body">
                                 <h3 class="project__title">{{ x.title }}</h3>
-                                <p><a class="project__author" href="{% url 'singleproject'  x.id %}">By {{x.owner.name}}</a></p>
+                                <p><a class="project__author" href="{% url 'user-profile'  x.owner.id %}">By {{x.owner.name}}</a></p>
                                 <p class="project--rating">
                                     <span style="font-weight: bold;"> {{ x.vote_ratio }}%</span> Postitive
                                     Feedback ({{ x.vote_total }}  vote{{ x.vote_total|pluralize:"s" }}

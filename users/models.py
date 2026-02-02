@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib.auth.models import User
 import uuid
+from django.db.models.signals import post_save, post_delete
+from django.dispatch import receiver
 # Create your models here.
 
 class Profile(models.Model):
@@ -36,3 +38,36 @@ class Skill(models.Model):
 
         def __str__(self):
           return self.name
+        
+
+
+@receiver(post_save, sender=User)
+def createprofile(sender, instance, created, **kwargs):
+    if created:
+        Profile.objects.create(
+            user=instance,
+            username=instance.username,
+            Email=instance.email,
+            name=instance.first_name
+        )
+
+def deleteuser(sender,instance,**kwargs):
+     user = instance.user
+     user.delete()
+    
+     
+# def profileupdated(sender, instance, created, **kwargs):
+#      print("Profile Saved!")
+#      print("instance", instance )
+#      print("sender" ,sender )
+#      print("created", created)
+#      print(kwargs)
+
+
+
+
+# def deleteprofile(sender,instance,**kwargs):
+#      print(instance,"is changed")
+    
+# post_save.connect(createprofile,sender=Profile)
+# post_delete.connect(deleteuser,sender=Profile)
